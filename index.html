@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora</title>
+  <style>
+    body {
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .calc {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      width: 260px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    #visor {
+      background: #111;
+      color: white;
+      text-align: right;
+      font-size: 32px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      min-height: 56px;
+      word-break: break-all;
+    }
+
+    .botoes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 16px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e5e5e5;
+      color: #111;
+    }
+
+    button:hover { background: #d4d4d4; }
+
+    .op {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .op:hover { background: #3730a3; }
+
+    .igual {
+      background: #16a34a;
+      color: white;
+    }
+
+    .igual:hover { background: #15803d; }
+
+    .zero { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div id="visor">0</div>
+    <div class="botoes">
+      <button onclick="limpar()">C</button>
+      <button onclick="apagar()">⌫</button>
+      <button onclick="digitar('%')">%</button>
+      <button class="op" onclick="digitar('/')">÷</button>
+
+      <button onclick="digitar('7')">7</button>
+      <button onclick="digitar('8')">8</button>
+      <button onclick="digitar('9')">9</button>
+      <button class="op" onclick="digitar('*')">×</button>
+
+      <button onclick="digitar('4')">4</button>
+      <button onclick="digitar('5')">5</button>
+      <button onclick="digitar('6')">6</button>
+      <button class="op" onclick="digitar('-')">−</button>
+
+      <button onclick="digitar('1')">1</button>
+      <button onclick="digitar('2')">2</button>
+      <button onclick="digitar('3')">3</button>
+      <button class="op" onclick="digitar('+')">+</button>
+
+      <button class="zero" onclick="digitar('0')">0</button>
+      <button onclick="digitar('.')">.</button>
+      <button class="igual" onclick="calcular()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let conta = '';
+
+    function digitar(valor) {
+      conta += valor;
+      document.getElementById('visor').textContent = conta;
+    }
+
+    function calcular() {
+      try {
+        conta = String(eval(conta));
+        document.getElementById('visor').textContent = conta;
+      } catch {
+        document.getElementById('visor').textContent = 'Erro';
+        conta = '';
+      }
+    }
+
+    function limpar() {
+      conta = '';
+      document.getElementById('visor').textContent = '0';
+    }
+
+    function apagar() {
+      conta = conta.slice(0, -1);
+      document.getElementById('visor').textContent = conta || '0';
+    }
+  </script>
+</body>
+</html>
